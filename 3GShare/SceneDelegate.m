@@ -6,6 +6,8 @@
 //
 
 #import "SceneDelegate.h"
+#import "LaunchScreenViewController.h"
+#import "RegisterViewController.h"
 
 @interface SceneDelegate ()
 
@@ -15,6 +17,18 @@
 
 
 - (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)connectionOptions {
+    UIWindowScene *windowScene = (UIWindowScene *)scene;
+    self.window = [[UIWindow alloc] initWithWindowScene:windowScene];
+    
+    self.window.rootViewController = [[LaunchScreenViewController alloc] init];
+    __weak typeof(self) weakSelf = self;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        [UIView transitionWithView:self.window duration:0.5 options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
+            UINavigationController *Nav = [[UINavigationController alloc] initWithRootViewController:[[RegisterViewController alloc] init]];
+            weakSelf.window.rootViewController = Nav;
+        } completion:nil];
+    });
+    [self.window makeKeyAndVisible];
 }
 
 

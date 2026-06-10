@@ -64,7 +64,6 @@
 				3B218FF3DFBB53AA110BB130 /* Pods-3GShare.debug.xcconfig */,
 				B4C5EDC7022382F17D0967F3 /* Pods-3GShare.release.xcconfig */,
 			);
-			name = Pods;
 			path = Pods;
 			sourceTree = "<group>";
 		};
