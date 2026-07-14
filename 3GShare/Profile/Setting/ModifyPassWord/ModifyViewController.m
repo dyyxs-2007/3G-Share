@@ -1,17 +1,17 @@
 //
-//  ProfileViewController.m
+//  ModifyViewController.m
 //  3GShare
 //
-//  Created by 秋雨梧桐叶落莳 on 2026/6/7.
+//  Created by 秋雨梧桐叶落莳 on 2026/7/14.
 //
 
-#import "ProfileViewController.h"
+#import "ModifyViewController.h"
 
-@interface ProfileViewController ()
+@interface ModifyViewController ()
 
 @end
 
-@implementation ProfileViewController
+@implementation ModifyViewController
 
 - (void)viewDidLoad {
     [super viewDidLoad];

@@ -239,6 +239,11 @@
 
 - (void)checkoutToLogin {
     [self.view endEditing:YES];
+    
+    UIWindow *window = self.view.window;
+    window.rootViewController = [self setupTabBar];
+    return;
+    
     if (![self confirmCin]) {
         return;
     }

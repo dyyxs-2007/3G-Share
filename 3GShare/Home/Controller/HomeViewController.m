@@ -36,6 +36,7 @@
     self.tableView.dataSource = self;
     self.tableView.showsVerticalScrollIndicator = NO;
     self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
+    self.tableView.sectionHeaderTopPadding = 0;
     self.tableView.tableHeaderView = [self setupScrollView];
     [self.tableView registerClass:[SharePassageModelTableViewCell class] forCellReuseIdentifier:@"cell"];
     [self.view addSubview:self.tableView];
@@ -227,7 +228,8 @@
     if (self.timer) {
         return;
     }
-    self.timer = [NSTimer scheduledTimerWithTimeInterval:2 target:self selector:@selector(autoCheckout) userInfo:nil repeats:YES];
+    self.timer = [NSTimer timerWithTimeInterval:2 target:self selector:@selector(autoCheckout) userInfo:nil repeats:YES];
+    [[NSRunLoop mainRunLoop] addTimer:self.timer forMode:NSRunLoopCommonModes];
 }
 
 - (void)autoCheckout {
@@ -237,6 +239,9 @@
 }
 
 - (void)scrollViewWillBeginDragging:(UIScrollView *)scrollView {
+    if (scrollView != self.scrollView) {
+        return;
+    }
     [self.timer invalidate];
     self.timer = nil;
 }
