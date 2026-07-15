@@ -92,7 +92,7 @@
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.right.equalTo(self.view);
         make.top.equalTo(self.view.mas_safeAreaLayoutGuideTop);
-        make.bottom.equalTo(sepa.mas_top);
+        make.bottom.equalTo(self.card.mas_top);
     }];
     
     self.voice = [[UIImageView alloc] initWithImage:[UIImage systemImageNamed:@"wave.3.forward.circle"]];
@@ -181,23 +181,22 @@
     NSDictionary *info = noti.userInfo;
     CGRect keyboardFrame = [info[UIKeyboardFrameEndUserInfoKey] CGRectValue];
     CGFloat keyboardH = keyboardFrame.size.height;
-    self.view.transform = CGAffineTransformMakeTranslation(0, -(keyboardH - 24));
-    
-    CGFloat top = self.view.window.windowScene.statusBarManager.statusBarFrame.size.height + self.navigationController.navigationBar.frame.size.height;
-    [self.tableView mas_remakeConstraints:^(MASConstraintMaker *make) {
-        make.left.right.equalTo(self.view);
-        make.top.mas_equalTo(top + keyboardH - 24);
-        make.height.mas_equalTo(keyboardH + 24);
+    [self.card mas_updateConstraints:^(MASConstraintMaker *make) {
+        make.bottom.equalTo(self.view).offset(-keyboardH + 24);
     }];
+    
+    if (self.bubbles.count > 0) {
+        __weak typeof(self) weakSelf = self;
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.01 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            [weakSelf.tableView scrollToRowAtIndexPath:[NSIndexPath indexPathForRow:weakSelf.bubbles.count - 1 inSection:0] atScrollPosition:UITableViewScrollPositionBottom animated:NO];
+        });
+    }
 }
 
 - (void)keyboardWillhide:(NSNotification *)noti {
     self.view.transform = CGAffineTransformIdentity;
-    CGFloat top = self.view.window.windowScene.statusBarManager.statusBarFrame.size.height + self.navigationController.navigationBar.frame.size.height;
-    [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.left.right.equalTo(self.view);
-        make.top.mas_equalTo(top - 24);
-        make.bottom.equalTo(self.sepa.mas_top);
+    [self.card mas_updateConstraints:^(MASConstraintMaker *make) {
+        make.bottom.equalTo(self.view);
     }];
 }
 

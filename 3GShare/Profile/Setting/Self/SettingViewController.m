@@ -6,6 +6,8 @@
 //
 
 #import "SettingViewController.h"
+#import "ModifyViewController.h"
+#import "ProfileInformationViewController.h"
 #import "ProfileSettingViewController.h"
 #import "OutMessegeCell.h"
 #import <Masonry/Masonry.h>
@@ -13,6 +15,7 @@
 @interface SettingViewController () <UITableViewDelegate, UITableViewDataSource>
 @property (nonatomic, strong) NSMutableArray *messegeSettingSection;
 @property (nonatomic, strong) ProfileSettingViewController *messegePaofileVC;
+@property (nonatomic, strong) ProfileInformationViewController *informationVC;
 @property (nonatomic, strong) NSArray *arr;
 @property (nonatomic, strong) UITableView *tableView;
 @end
@@ -53,9 +56,13 @@
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
     NSInteger index = indexPath.row;
     if (index == 0) {
-        
+        if (!self.informationVC) {
+            self.informationVC = [[ProfileInformationViewController alloc] init];
+        }
+        [self.navigationController pushViewController:self.informationVC animated:YES];
     } else if (index == 1) {
-        
+        ModifyViewController *modifyVC = [[ModifyViewController alloc] init];
+        [self.navigationController pushViewController:modifyVC animated:YES];
     } else if (index == 2) {
         if (!self.messegePaofileVC) {
             self.messegePaofileVC = [[ProfileSettingViewController alloc] init];

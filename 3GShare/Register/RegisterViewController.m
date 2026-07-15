@@ -41,9 +41,10 @@
     UserData *myself = [[UserData alloc] init];
     myself.account = @"h";
     myself.password = @"h";
-    [self.users addObject:myself];
+    [[UserInstance sharedInstance].users addObject:myself];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillAppear:) name:UIKeyboardWillShowNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillhide:) name:UIKeyboardWillHideNotification object:nil];
+    self.users = [UserInstance sharedInstance].users;
 }
 
 - (void)setupUI {
@@ -240,10 +241,6 @@
 - (void)checkoutToLogin {
     [self.view endEditing:YES];
     
-    UIWindow *window = self.view.window;
-    window.rootViewController = [self setupTabBar];
-    return;
-    
     if (![self confirmCin]) {
         return;
     }
@@ -306,7 +303,9 @@
     UserData *user = [[UserData alloc] init];
     user.account = account;
     user.password = password;
-    [self.users addObject:user];
+    UserInstance *instance = [UserInstance sharedInstance];
+    [instance.users addObject:user];
+    self.users = instance.users;
 }
 
 - (BOOL)confirmCin {

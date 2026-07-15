@@ -13,6 +13,7 @@ NS_ASSUME_NONNULL_BEGIN
 + (instancetype)sharedInstance;
 @property (nonatomic, copy) NSString *account;
 @property (nonatomic, copy) NSString *password;
+@property (nonatomic, strong) NSMutableArray *users;
 @end
 
 NS_ASSUME_NONNULL_END

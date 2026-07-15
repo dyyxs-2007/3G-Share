@@ -215,7 +215,7 @@
     self.navigationController.navigationBar.scrollEdgeAppearance = apperance;
     self.view.backgroundColor = [UIColor secondarySystemBackgroundColor];
     UILabel *label = [[UILabel alloc] init];
-    label.text = @"活动";
+    label.text = @"个人信息";
     label.textColor = [UIColor whiteColor];
     label.font = [UIFont systemFontOfSize:23 weight:UIFontWeightRegular];
     self.navigationItem.titleView = label;

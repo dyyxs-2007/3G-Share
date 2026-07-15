@@ -68,6 +68,25 @@
 }
 
 - (void)checkConfirm {
+    NSInteger count = 0;
+    for (int i = 0; i < self.photos.count; i++) {
+        SelectPicture *model = self.photos[i];
+        if (model.isChoose) {
+            count++;
+        }
+    }
+    if (count > 9) {
+        UIAlertController *alertControl = [UIAlertController alertControllerWithTitle:nil message:@"最多上传九张图片" preferredStyle:UIAlertControllerStyleAlert];
+        [self presentViewController:alertControl animated:YES completion:nil];
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            [self dismissViewControllerAnimated:YES completion:nil];
+        });
+        return;
+    }
+    [self alert];
+}
+
+- (void)alert {
     __weak typeof(self)weakSelf = self;
     UIAlertController *alertControl = [UIAlertController alertControllerWithTitle:@"提示" message:@"确定上传所选内容" preferredStyle:UIAlertControllerStyleAlert];
     UIAlertAction *confirm = [UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {

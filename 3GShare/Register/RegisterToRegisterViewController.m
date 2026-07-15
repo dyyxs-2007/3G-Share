@@ -8,6 +8,7 @@
 #import "RegisterToRegisterViewController.h"
 #import <Masonry/Masonry.h>
 #import "UserData.h"
+#import "UserInstance.h"
 
 @interface RegisterToRegisterViewController () <UITextFieldDelegate>
 @property (nonatomic, strong) UIImageView *background;
@@ -267,6 +268,26 @@
 #pragma mark- 校验输入
 
 - (BOOL)confirmCin {
+    UserInstance *instance = [UserInstance sharedInstance];
+    NSMutableArray *arr = instance.users;
+    for (int i = 0; i < arr.count; i++) {
+        UserData *data = arr[i];
+        if ([data.account isEqualToString:self.accountField.text]) {
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:nil message:@"账号已被注册" preferredStyle:UIAlertControllerStyleAlert];
+            [self presentViewController:alert animated:YES completion:nil];
+            __weak typeof(self) weakSelf = self;
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.7 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                [weakSelf dismissViewControllerAnimated:YES completion:nil];
+            });
+            return NO;
+        }
+    }
+    if (![self checkEmail]) {
+        UIAlertController *alertControl = [UIAlertController alertControllerWithTitle:@"抱歉" message:@"您的邮箱格式不正确" preferredStyle:UIAlertControllerStyleAlert];
+        UIAlertAction *act = [UIAlertAction actionWithTitle:@"确认" style:UIAlertActionStyleCancel handler:nil];
+        [alertControl addAction:act];
+        [self presentViewController:alertControl animated:YES completion:nil];
+    }
     if (![self.emailField.text isEqualToString:@""] && ![self.accountField.text isEqualToString:@""] && ![self.passwordField.text isEqualToString:@""]) {
         return YES;
     }
@@ -275,6 +296,15 @@
     [alertControl addAction:act];
     [self presentViewController:alertControl animated:YES completion:nil];
     return NO;
+}
+
+- (BOOL)checkEmail {
+    NSString *email = self.emailField.text;
+    
+    NSString *regex = @"^[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
+    NSPredicate *predicate = [NSPredicate predicateWithFormat:@"SELF MATCHES %@", regex];
+    
+    return [predicate evaluateWithObject:email];
 }
 
 @end
